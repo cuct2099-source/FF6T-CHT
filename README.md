@@ -88,7 +88,8 @@ IPS 不會檢查 ROM 對不對，打錯版本遊戲會壞掉。
 ## 製作
 
 - T-Edition 原作者：Tsushiy
-- 中文以既有的 3.0.7 繁體中文版為底，再補翻和修正
+- 英文版翻譯：Clyde "Tomato" Mandelin
+- 繁體中文版：cuct2099-source，以英文版 3.0.7 為底製作
 - 遊戲字型與網頁標題字型：Cubic 11 俐方體（SIL OFL 1.1）
 
 這是玩家自製的非官方免費補丁，與 Square Enix 無關。
