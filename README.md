@@ -88,8 +88,8 @@ IPS 不會檢查 ROM 對不對，打錯版本遊戲會壞掉。
 ## 製作
 
 - T-Edition 原作者：Tsushiy
-- 英文版翻譯：Clyde "Tomato" Mandelin
-- 繁體中文版：cuct2099-source，以英文版 3.0.7 為底製作
+- 英文版 3.0.7：Mato（Clyde Mandelin）翻譯，New Game Plus 團隊維護更新（Kain Stryder、Lazarus_DS、dn、Serity），[英文版發布頁](https://ngplus.net/mods/final-fantasy-vi-t-edition/releases/3-0-7/)
+- 繁體中文版：Bruce-rabbit，以上面的英文版 3.0.7 為底製作
 - 遊戲字型與網頁標題字型：Cubic 11 俐方體（SIL OFL 1.1）
 
 這是玩家自製的非官方免費補丁，與 Square Enix 無關。
