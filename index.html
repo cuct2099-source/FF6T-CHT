@@ -98,10 +98,15 @@ footer{margin-top:64px;padding-top:24px;border-top:2px solid var(--shell-lo);col
 <section>
   <h2>自己打補丁</h2>
   <ol>
-    <li>準備日文版 1.0 的 ROM，先備份一份。</li>
+    <li>準備日文版 1.0 的 ROM，要用<strong>沒有檔頭</strong>的（無檔頭，No Header），先備份一份。</li>
     <li>把下載的 ZIP 解壓縮，用 Lunar IPS 之類的工具，把裡面的 IPS 打在日文版上。已經包含 T-Edition，不用另外先打。</li>
     <li>用 Snes9x 1.62 開啟打好的檔案。</li>
   </ol>
+  <p style="margin-top:16px">怎麼看有沒有檔頭：在檔案上按右鍵，選「內容」，看「大小」後面括號裡的位元組。</p>
+  <dl>
+    <dt>3,145,728</dt><dd>沒有檔頭，可以直接用</dd>
+    <dt>3,146,240</dt><dd>有檔頭，多了 512 位元組，要先移除檔頭才能打 IPS。用上面的網頁功能打就不用管，會自動處理。</dd>
+  </dl>
   <p style="margin-top:16px">IPS 不會檢查 ROM 對不對，打錯版本遊戲會壞掉，請先核對：</p>
   <dl>
     <dt>日文版 1.0</dt><dd>3,145,728 位元組，無檔頭，CRC32 45EF5AC8</dd>
