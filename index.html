@@ -54,8 +54,8 @@ footer{margin-top:64px;padding-top:24px;border-top:2px solid var(--shell-lo);col
   <div>
     <h1>FF6 T-Edition<br>繁體中文補丁</h1>
     <p class="lead">對應 T-Edition 3.0.7（不是 IC 版）。<br>目前版本 FIX27，2026 年 12 月 25 日。</p>
-    <a class="btn dark" href="FF6T_FIX27.ips" download>下載 IPS 補丁</a>
-    <p class="size">4.2 MB，打在日文版 1.0 上就能玩</p>
+    <a class="btn dark" href="FF6T_FIX27.zip" download>下載 IPS 補丁（ZIP）</a>
+    <p class="size">2.6 MB，解壓縮後打在日文版 1.0 上就能玩</p>
   </div>
   <img src="images/battle-goddess.png" width="480" height="416" alt="與女神的戰鬥，敵人喊出「保護我！」">
 </header>
@@ -99,7 +99,7 @@ footer{margin-top:64px;padding-top:24px;border-top:2px solid var(--shell-lo);col
   <h2>自己打補丁</h2>
   <ol>
     <li>準備日文版 1.0 的 ROM，先備份一份。</li>
-    <li>用 Lunar IPS 之類的工具，把 IPS 打在日文版上。已經包含 T-Edition，不用另外先打。</li>
+    <li>把下載的 ZIP 解壓縮，用 Lunar IPS 之類的工具，把裡面的 IPS 打在日文版上。已經包含 T-Edition，不用另外先打。</li>
     <li>用 Snes9x 1.62 開啟打好的檔案。</li>
   </ol>
   <p style="margin-top:16px">IPS 不會檢查 ROM 對不對，打錯版本遊戲會壞掉，請先核對：</p>
@@ -153,9 +153,13 @@ footer{margin-top:64px;padding-top:24px;border-top:2px solid var(--shell-lo);col
 </footer>
 </main>
 <script>
-const SRC=0x45EF5AC8,OUT=0x3441684F,IPS="FF6T_FIX27.ips",$=i=>document.getElementById(i),msg=$("msg"),btn=$("b"),inp=$("f"),drop=$("drop");
+const SRC=0x45EF5AC8,OUT=0x3441684F,ZIP="FF6T_FIX27.zip",$=i=>document.getElementById(i),msg=$("msg"),btn=$("b"),inp=$("f"),drop=$("drop");
 const T=new Uint32Array(256).map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
 function crc(d){let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=T[(c^d[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+async function unzip(z){
+  const v=new DataView(z.buffer);if(v.getUint32(0,true)!==0x04034B50||v.getUint16(8,true)!==8)throw 0;
+  const s=30+v.getUint16(26,true)+v.getUint16(28,true),body=z.subarray(s,s+v.getUint32(18,true));
+  return new Uint8Array(await new Response(new Blob([body]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer())}
 function apply(src,p){
   if(String.fromCharCode(...p.subarray(0,5))!=="PATCH")throw 0;
   const out=new Uint8Array(8388608);out.set(src);let i=5;
@@ -175,8 +179,8 @@ async function run(file){
     if(c===OUT){msg.textContent="這個檔案已經是 FIX27，不用再打補丁。";return}
     if(c!==SRC){msg.textContent="這不是日文版 1.0 的 ROM（CRC32 是 "+c.toString(16).toUpperCase().padStart(8,"0")+"，需要 45EF5AC8）。請換一個檔案。";return}
     let p;
-    try{const r=await fetch(IPS);if(!r.ok)throw 0;p=new Uint8Array(await r.arrayBuffer())}
-    catch(e){msg.textContent="補丁檔下載失敗。請重新整理再試，或下載 IPS 自己打。";return}
+    try{const r=await fetch(ZIP);if(!r.ok)throw 0;p=await unzip(new Uint8Array(await r.arrayBuffer()))}
+    catch(e){msg.textContent="補丁檔下載失敗。請重新整理再試，或下載 ZIP 自己打。";return}
     const o=apply(d,p);
     if(crc(o)!==OUT){msg.textContent="打完的檔案不正確，沒有存檔。請重新整理再試一次。";return}
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([o]));a.download="FF6T_FIX27.sfc";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);

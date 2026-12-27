@@ -6,14 +6,14 @@
 
 ## 下載
 
-**[下載 FF6T_FIX27.ips](../../raw/HEAD/FF6T_FIX27.ips)**（4.2 MB）
+**[下載 FF6T_FIX27.zip](../../raw/HEAD/FF6T_FIX27.zip)**（2.6 MB，裡面是 IPS 補丁）
 
 這裡不提供 ROM，請自己準備日文版。
 
 ## 怎麼用
 
 1. 準備日文版《Final Fantasy VI》1.0 的 ROM，先備份一份。
-2. 用 Lunar IPS 之類的工具，把 IPS 打在日文版上。已經包含 T-Edition，不用另外先打。
+2. 把下載的 ZIP 解壓縮，用 Lunar IPS 之類的工具，把裡面的 IPS 打在日文版上。已經包含 T-Edition，不用另外先打。
 3. 用 Snes9x 1.62 開啟打好的檔案。
 
 不會用工具的話，這個專案的 GitHub Pages 網頁可以直接選檔案打補丁，檔案不會上傳。
